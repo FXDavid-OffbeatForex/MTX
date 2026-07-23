@@ -1,0 +1,31 @@
+# MTX — MT5 Trade eXecutor configuration. Copy to config.yaml and edit.
+
+# Terminal to trade on (usually the same one MBT points at).
+mt5_path: "C:/Path/To/Your/terminal64.exe"
+
+# Optional explicit login. If your terminal is already logged in, leave this out.
+# Keep the password OUT of this file — use ${ENV_VAR} and put it in .env.
+login:
+  account:  null            # e.g. 12345678
+  password: "${MTX_PASSWORD}"
+  server:   null            # e.g. "AvaTrade-Demo"
+
+# How write tools behave:
+#   confirm -> tools return a validated PREVIEW and DO NOT trade unless the call
+#              passes confirm=true (interactive: the agent shows you the check, you approve)
+#   auto    -> tools execute immediately, no confirm needed (unattended cron / Claude Desktop)
+execution:
+  mode: confirm             # confirm | auto
+  magic: 770077              # tag MTX's own orders so you can tell them apart
+  deviation: 20              # max slippage in POINTS for market orders
+
+# Money-management guardrails. Any null/absent key disables that rule.
+mm:
+  enforce: false             # false = mm_check only REPORTS; true = it also closes (cron sets true)
+  max_open_positions: 5
+  max_daily_loss_pct: 5.0
+  max_daily_loss_money: null
+  min_margin_level_pct: 200.0
+  equity_stop_pct: 20.0
+  close_position_loss_pct: null
+  close_position_loss_money: null
