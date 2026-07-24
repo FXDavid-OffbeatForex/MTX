@@ -118,6 +118,23 @@ Register the server with Claude Code:
 claude mcp add MTX python "/abs/path/to/MTX/mcp_server.py"
 ```
 
+**Using Claude Desktop instead of Claude Code?** Open
+**Settings → Developer → Edit Config** (this opens `claude_desktop_config.json`)
+and add:
+
+```json
+{
+  "mcpServers": {
+    "mtx": {
+      "command": "python",
+      "args": ["/abs/path/to/MTX/mcp_server.py"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop to load it.
+
 That's it — `ping` in a Claude Code session to confirm the terminal is reachable.
 
 ---
